@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: smart-query-optimizer-backend
+    runtime: python
+    region: oregon
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: smart-query-optimizer-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: 3.11.9
+
+databases:
+  - name: smart-query-optimizer-db
+    databaseName: smartquery
+    user: smartuser
+    region: oregon
+    plan: free

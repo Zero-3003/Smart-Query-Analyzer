@@ -1,0 +1,27 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.pytest_cache/
+.coverage
+
+# Local databases and generated reports
+*.db
+*.sqlite
+*.sqlite3
+/backend/reports_storage/*
+
+# Frontend dependencies and build output
+node_modules/
+dist/
+
+# Local editor and OS files
+.vscode/settings.json
+.DS_Store
+Thumbs.db
